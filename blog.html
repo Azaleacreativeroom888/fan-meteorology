@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブログ | お天気のおべんきょう</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #bfe6fb;
+    --sky-deep: #8fd0f3;
+    --ink: #1d3a55;
+    --link: #1c6fb5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 45%, #e4f5ff 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    line-height: 1.9;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+
+  header.site {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: .5rem 1.5rem;
+    max-width: 960px; margin: 0 auto; padding: 1.2rem 1.5rem 0;
+  }
+  .brand { font-weight: 900; text-decoration: none; font-size: 1.1rem; }
+  nav.global { display: flex; gap: 1.4rem; font-weight: 700; }
+  nav.global a { text-decoration: none; padding: .2rem 0; border-bottom: 3px solid transparent; }
+  nav.global a:hover, nav.global a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+  .title { max-width: 640px; margin: 0 auto; padding: 2.2rem 1.5rem 1.2rem; }
+  .title h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 900; letter-spacing: .06em; }
+  .title p { margin: .3rem 0 0; }
+  .stripe { height: 8px; max-width: 640px; margin: 0 auto; border-radius: 4px;
+    background: linear-gradient(90deg, #ef5b5b, #f79a4a, #fbd94c, #6fcf72, #4aa8e8, #5a64d6, #a46cd6); }
+
+  main { max-width: 640px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .post { background: rgba(255,255,255,.8); border-radius: 22px; padding: 1.1rem 1.4rem 1.2rem; }
+  .post time { display: block; font-size: .85rem; font-weight: 700; color: var(--link); }
+  .post p { margin: .2rem 0 0; }
+
+  footer { text-align: center; padding: 0 1.5rem 2.5rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="brand" href="index.html">お天気のおべんきょう</a>
+  <nav class="global" aria-label="メインメニュー">
+    <a href="index.html">ホーム</a>
+    <a href="blog.html" aria-current="page">ブログ</a>
+    <a href="column.html">コラム</a>
+    <a href="about.html">このサイトについて</a>
+  </nav>
+</header>
+
+<div class="title">
+  <h1>ブログ</h1>
+  <p>お天気の勉強の進みぐあいを、ひとことずつ。</p>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+
+<main>
+  <!-- 新しい投稿は、下の <li> をコピーして一番上に足してね -->
+  <ul class="timeline">
+    <li class="post">
+      <time datetime="2026-10-01">2026.10.01</time>
+      <p>今日から天気の勉強をはじめた。まずは雲の十種類を覚えるところから。積雲は夏のもくもくした雲で、いちばん絵に描きやすそう。</p>
+    </li>
+    <li class="post">
+      <time datetime="2026-09-30">2026.09.30</time>
+      <p>虹のでき方を調べた。太陽を背にして立つと、反対側に見えるらしい。次に虹を見たら、太陽の位置を確かめてみたい。</p>
+    </li>
+    <li class="post">
+      <time datetime="2026-09-29">2026.09.29</time>
+      <p>雨はどうやって降るのか、図書館の本で読んだ。雲の中で水の粒がくっついて重くなって、落ちてくるんだって。</p>
+    </li>
+  </ul>
+</main>
+
+<footer>© お天気のおべんきょう</footer>
+
+</body>
+</html>
