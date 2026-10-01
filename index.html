@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お天気のおべんきょう</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #bfe6fb;
+    --sky-deep: #8fd0f3;
+    --ink: #1d3a55;
+    --cloud: #ffffff;
+    --link: #1c6fb5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 45%, #e4f5ff 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    line-height: 1.9;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+
+  header.site {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: .5rem 1.5rem;
+    max-width: 960px; margin: 0 auto; padding: 1.2rem 1.5rem 0;
+  }
+  .brand { font-weight: 900; text-decoration: none; font-size: 1.1rem; }
+  nav.global { display: flex; gap: 1.4rem; font-weight: 700; }
+  nav.global a { text-decoration: none; padding: .2rem 0; border-bottom: 3px solid transparent; }
+  nav.global a:hover { border-bottom-color: var(--ink); }
+  nav.global a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+  .hero { text-align: center; padding: 2rem 1.5rem 0; max-width: 960px; margin: 0 auto; }
+  .rainbow-wrap { position: relative; max-width: 640px; margin: 0 auto; }
+  .rainbow { display: block; width: 100%; height: auto; overflow: visible; }
+  .rainbow path { fill: none; stroke-width: 20; stroke-linecap: butt; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .92; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rainbow path { animation: draw 1.6s cubic-bezier(.3,.6,.3,1) both; }
+    .rainbow path:nth-child(2) { animation-delay: .08s; }
+    .rainbow path:nth-child(3) { animation-delay: .16s; }
+    .rainbow path:nth-child(4) { animation-delay: .24s; }
+    .rainbow path:nth-child(5) { animation-delay: .32s; }
+    .rainbow path:nth-child(6) { animation-delay: .40s; }
+    .rainbow path:nth-child(7) { animation-delay: .48s; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+  .cloud { fill: var(--cloud); }
+
+  h1 { margin: -2.2rem 0 .4rem; font-size: clamp(2rem, 7vw, 3.4rem); font-weight: 900; letter-spacing: .06em; line-height: 1.3; position: relative; }
+  .lead { margin: 0 auto; max-width: 30em; font-size: 1.05rem; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  h2 { font-size: 1.3rem; margin: 0 0 1rem; font-weight: 900; }
+
+  .rooms { list-style: none; margin: 0 0 3.5rem; padding: 0; border-top: 2px solid rgba(29,58,85,.25); }
+  .rooms li { border-bottom: 2px solid rgba(29,58,85,.25); }
+  .rooms a { display: grid; grid-template-columns: 8.5rem 1fr; gap: .2rem 1rem; padding: 1.1rem .4rem; text-decoration: none; transition: background .2s; }
+  .rooms a:hover { background: rgba(255,255,255,.5); }
+  .rooms strong { font-size: 1.25rem; font-weight: 900; color: var(--link); }
+  .rooms span { align-self: center; }
+  @media (max-width: 520px) { .rooms a { grid-template-columns: 1fr; } }
+
+  .topics { background: rgba(255,255,255,.65); border-radius: 28px 28px 28px 6px; padding: 1.6rem 1.8rem; }
+  .topics dl { margin: 0; }
+  .topics dt { font-weight: 900; margin-top: .9rem; }
+  .topics dt:first-child { margin-top: 0; }
+  .topics dd { margin: 0; }
+
+  footer { text-align: center; padding: 0 1.5rem 2.5rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="brand" href="index.html">お天気のおべんきょう</a>
+  <nav class="global" aria-label="メインメニュー">
+    <a href="index.html" aria-current="page">ホーム</a>
+    <a href="blog.html">ブログ</a>
+    <a href="column.html">コラム</a>
+    <a href="about.html">このサイトについて</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="rainbow-wrap">
+    <svg class="rainbow" viewBox="0 0 600 310" role="img" aria-label="空にかかる虹">
+      <path pathLength="1" d="M20,300 A280,280 0 0 1 580,300" stroke="#ef5b5b"/>
+      <path pathLength="1" d="M40,300 A260,260 0 0 1 560,300" stroke="#f79a4a"/>
+      <path pathLength="1" d="M60,300 A240,240 0 0 1 540,300" stroke="#fbd94c"/>
+      <path pathLength="1" d="M80,300 A220,220 0 0 1 520,300" stroke="#6fcf72"/>
+      <path pathLength="1" d="M100,300 A200,200 0 0 1 500,300" stroke="#4aa8e8"/>
+      <path pathLength="1" d="M120,300 A180,180 0 0 1 480,300" stroke="#5a64d6"/>
+      <path pathLength="1" d="M140,300 A160,160 0 0 1 460,300" stroke="#a46cd6"/>
+      <g class="cloud">
+        <circle cx="50" cy="290" r="32"/><circle cx="92" cy="278" r="40"/><circle cx="140" cy="292" r="32"/><rect x="30" y="285" width="130" height="38" rx="19"/>
+        <circle cx="460" cy="292" r="32"/><circle cx="508" cy="276" r="42"/><circle cx="555" cy="292" r="32"/><rect x="440" y="285" width="135" height="38" rx="19"/>
+      </g>
+    </svg>
+  </div>
+  <h1>お天気のおべんきょう</h1>
+  <p class="lead">雲のかたち、雨のしくみ、虹のでき方。空のふしぎを調べて、記録していくサイトです。</p>
+</section>
+
+<main>
+  <h2>サイトのなか</h2>
+  <ul class="rooms">
+    <li><a href="blog.html"><strong>ブログ</strong><span>勉強の進捗を日付つきでひとこと記録</span></a></li>
+    <li><a href="column.html"><strong>コラム</strong><span>漫画・イラスト・４コマと、軽い小論文</span></a></li>
+    <li><a href="about.html"><strong>このサイトについて</strong><span>作った人と、このサイトの目的</span></a></li>
+  </ul>
+
+  <section class="topics" aria-labelledby="now">
+    <h2 id="now">いま調べていること</h2>
+    <dl>
+      <dt>雲の種類</dt>
+      <dd>巻雲・積雲・層雲など、空の高さと形で分かれる十種類の見分け方。</dd>
+      <dt>雨ができるまで</dt>
+      <dd>水蒸気が冷えて雲の粒になり、大きく育って落ちてくる流れ。</dd>
+      <dt>虹のでき方</dt>
+      <dd>太陽の光が水滴に入って曲がり、反射して色に分かれる。虹は太陽の反対側に見える。</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>© お天気のおべんきょう</footer>
+
+</body>
+</html>
