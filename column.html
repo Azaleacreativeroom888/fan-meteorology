@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コラム | お天気のおべんきょう</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #bfe6fb;
+    --sky-deep: #8fd0f3;
+    --ink: #1d3a55;
+    --link: #1c6fb5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 45%, #e4f5ff 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    line-height: 1.9;
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+
+  header.site {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: .5rem 1.5rem;
+    max-width: 960px; margin: 0 auto; padding: 1.2rem 1.5rem 0;
+  }
+  .brand { font-weight: 900; text-decoration: none; font-size: 1.1rem; }
+  nav.global { display: flex; gap: 1.4rem; font-weight: 700; }
+  nav.global a { text-decoration: none; padding: .2rem 0; border-bottom: 3px solid transparent; }
+  nav.global a:hover, nav.global a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+  .title { max-width: 760px; margin: 0 auto; padding: 2.2rem 1.5rem 1.2rem; }
+  .title h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 900; letter-spacing: .06em; }
+  .title p { margin: .3rem 0 0; }
+  .stripe { height: 8px; max-width: 760px; margin: 0 auto; border-radius: 4px;
+    background: linear-gradient(90deg, #ef5b5b, #f79a4a, #fbd94c, #6fcf72, #4aa8e8, #5a64d6, #a46cd6); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  section { margin-bottom: 3.5rem; }
+  h2 { font-size: 1.35rem; font-weight: 900; margin: 0 0 1rem; }
+  h3 { font-size: 1rem; font-weight: 900; margin: 0 0 .5rem; color: var(--link); }
+
+  /* 作品の置き場所：<div class="ph"> を <img src="画像のファイル名" alt="説明"> に差し替えてね */
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .work { margin: 0; }
+  .work img, .ph {
+    display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3;
+    border-radius: 18px; background: rgba(255,255,255,.6);
+    border: 2px dashed rgba(29,58,85,.35); font-size: .9rem; object-fit: cover;
+  }
+  .work figcaption { margin-top: .4rem; font-size: .9rem; }
+
+  .yonkoma { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; max-width: 640px; }
+  .yonkoma .ph { aspect-ratio: 3 / 4; }
+  @media (max-width: 520px) { .yonkoma { grid-template-columns: repeat(2, 1fr); } }
+
+  article { background: rgba(255,255,255,.8); border-radius: 24px; padding: 1.4rem 1.6rem 1.5rem; }
+  article time { font-size: .85rem; font-weight: 700; color: var(--link); }
+  article h3 { font-size: 1.2rem; margin: .1rem 0 .6rem; color: var(--ink); }
+  article p { margin: 0 0 .9rem; }
+  article p:last-child { margin-bottom: 0; }
+
+  footer { text-align: center; padding: 0 1.5rem 2.5rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="brand" href="index.html">お天気のおべんきょう</a>
+  <nav class="global" aria-label="メインメニュー">
+    <a href="index.html">ホーム</a>
+    <a href="blog.html">ブログ</a>
+    <a href="column.html" aria-current="page">コラム</a>
+    <a href="about.html">このサイトについて</a>
+  </nav>
+</header>
+
+<div class="title">
+  <h1>コラム</h1>
+  <p>お天気にまつわる漫画やイラスト、ちいさな小論文。</p>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+
+<main>
+  <section aria-labelledby="works">
+    <h2 id="works">漫画・イラスト</h2>
+    <div class="works">
+      <figure class="work"><div class="ph">ここに画像</div><figcaption>タイトル（雲のイラストなど）</figcaption></figure>
+      <figure class="work"><div class="ph">ここに画像</div><figcaption>タイトル（雨の日の漫画など）</figcaption></figure>
+      <figure class="work"><div class="ph">ここに画像</div><figcaption>タイトル</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="yonkoma">
+    <h2 id="yonkoma">４コマ</h2>
+    <h3>タイトル</h3>
+    <div class="yonkoma">
+      <div class="ph">1コマ目</div>
+      <div class="ph">2コマ目</div>
+      <div class="ph">3コマ目</div>
+      <div class="ph">4コマ目</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="essay">
+    <h2 id="essay">小論文</h2>
+    <!-- 新しい記事は、下の <article> をコピーして一番上に足してね -->
+    <article>
+      <time datetime="2026-10-01">2026.10.01</time>
+      <h3>虹はなぜ丸いのか</h3>
+      <p>虹は半円のアーチに見えるけれど、本当は完全な円だと言われている。空気中の水滴に入った太陽の光が曲がって反射し、色に分かれて戻ってくる。その光が集まる角度が、太陽の反対側を中心にした円になるからだ。</p>
+      <p>ふだん半円に見えるのは、地面がじゃまをして下半分が隠れているため。飛行機の上など、地面にさえぎられない場所からは、丸い虹が見えることがある。いつかその虹を絵に描いてみたい。</p>
+    </article>
+  </section>
+</main>
+
+<footer>© お天気のおべんきょう</footer>
+
+</body>
+</html>
