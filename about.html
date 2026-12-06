@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトについて | お天気のおべんきょう</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #bfe6fb;
+    --sky-deep: #8fd0f3;
+    --ink: #1d3a55;
+    --link: #1c6fb5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--sky-deep) 0%, var(--sky) 45%, #e4f5ff 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+    line-height: 1.9;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+
+  header.site {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: .5rem 1.5rem;
+    max-width: 960px; margin: 0 auto; padding: 1.2rem 1.5rem 0;
+  }
+  .brand { font-weight: 900; text-decoration: none; font-size: 1.1rem; }
+  nav.global { display: flex; gap: 1.4rem; font-weight: 700; }
+  nav.global a { text-decoration: none; padding: .2rem 0; border-bottom: 3px solid transparent; }
+  nav.global a:hover, nav.global a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+  .title { max-width: 760px; margin: 0 auto; padding: 2.2rem 1.5rem 1.2rem; }
+  .title h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 900; letter-spacing: .06em; }
+  .title p { margin: .3rem 0 0; }
+  .stripe { height: 8px; max-width: 760px; margin: 0 auto; border-radius: 4px;
+    background: linear-gradient(90deg, #ef5b5b, #f79a4a, #fbd94c, #6fcf72, #4aa8e8, #5a64d6, #a46cd6); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+  section { margin-bottom: 3rem; }
+  h2 { font-size: 1.3rem; font-weight: 900; margin: 0 0 1rem; }
+  .card { background: rgba(255,255,255,.8); border-radius: 24px; padding: 1.4rem 1.6rem; }
+  .card p { margin: 0 0 .8rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .links { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; }
+  .links a { display: block; height: 100%; background: rgba(255,255,255,.8); border-radius: 18px; padding: .9rem 1.1rem; text-decoration: none; transition: transform .2s, background .2s; }
+  .links a:hover { background: #fff; transform: translateY(-2px); }
+  .links strong { display: block; color: var(--link); font-weight: 900; }
+  .links span { font-size: .85rem; line-height: 1.6; display: block; }
+  h3 { font-size: 1rem; font-weight: 900; margin: 1.6rem 0 .7rem; }
+
+  .field { margin-bottom: 1rem; }
+  label { display: block; font-weight: 700; margin-bottom: .2rem; }
+  .req { color: #d2455a; }
+  input, textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 2px solid rgba(29,58,85,.3); border-radius: 12px; padding: .6rem .8rem; }
+  input:focus, textarea:focus { outline: none; border-color: var(--link); }
+  textarea { min-height: 9rem; resize: vertical; }
+  .err { display: block; color: #d2455a; font-size: .85rem; }
+  button.send { font: inherit; font-weight: 900; color: #fff; background: var(--link); border: 0; border-radius: 999px; padding: .7rem 2rem; cursor: pointer; }
+  button.send:hover { background: #155a93; }
+  button.send:disabled { opacity: .5; cursor: not-allowed; }
+  .ok { background: #e6f7e6; border-radius: 12px; padding: .8rem 1rem; margin-bottom: 1rem; }
+  .ng { background: #fde8ea; border-radius: 12px; padding: .8rem 1rem; margin-bottom: 1rem; }
+
+  footer { text-align: center; padding: 0 1.5rem 2.5rem; font-size: .8rem; max-width: 760px; margin: 0 auto; }
+  footer p { margin: 0 0 .5rem; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="brand" href="index.html">お天気のおべんきょう</a>
+  <nav class="global" aria-label="メインメニュー">
+    <a href="index.html">ホーム</a>
+    <a href="blog.html">ブログ</a>
+    <a href="column.html">コラム</a>
+    <a href="about.html" aria-current="page">このサイトについて</a>
+  </nav>
+</header>
+
+<div class="title">
+  <h1>このサイトについて</h1>
+  <p>作った人と、連絡先やリンク。</p>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+
+<main>
+  <section aria-labelledby="about">
+    <h2 id="about">お天気のおべんきょうとは</h2>
+    <div class="card">
+      <p>雲のかたち、雨のしくみ、虹のでき方など、お天気について勉強したことを記録するサイトです。</p>
+      <p>ブログには勉強の進み具合を、コラムには関連する漫画・イラスト・４コマや、ちいさな小論文をのせていきます。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="links">
+    <h2 id="links">リンク</h2>
+
+    <h3>漫画・イラスト掲載サイト</h3>
+    <ul class="links">
+      <li><a href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener"><strong>ジャンプルーキー</strong><span>オリジナル漫画を掲載中</span></a></li>
+      <li><a href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener"><strong>Pixiv</strong><span>二次創作はこちらに掲載</span></a></li>
+    </ul>
+
+    <h3>SNS・その他</h3>
+    <ul class="links">
+      <li><a href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener"><strong>Bluesky</strong><span>近況・作品のお知らせ</span></a></li>
+      <li><a href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener"><strong>YouTube（リリポピ）</strong><span>動画チャンネル</span></a></li>
+      <li><a href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener"><strong>リリポピのホームページ</strong><span>別サイト</span></a></li>
+    </ul>
+
+    <h3>Azalea72のホームページ</h3>
+    <ul class="links">
+      <li><a href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener"><strong>書評サイト</strong><span>本・アニメ・映画・ゲーム・小説の備忘録</span></a></li>
+      <li><a href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener"><strong>英語サイト（English Site）</strong><span>英語話者と英語学習者に向けたサイト</span></a></li>
+      <li><a href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener"><strong>水彩画サイト</strong><span>水彩画掲載</span></a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">お問い合わせフォーム</h2>
+    <div class="card">
+      <p>ご質問・ご感想などはこちらからどうぞ。Gmailで受け取り、返信いたします。</p>
+
+      <div data-fs-success class="ok" style="display:none;" role="status">メッセージを送信しました。ありがとうございます！</div>
+      <div data-fs-error class="ng" style="display:none;" role="alert"></div>
+
+      <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+        <div class="field">
+          <label for="name">お名前</label>
+          <input type="text" id="name" name="name" placeholder="Azalea72">
+        </div>
+        <div class="field">
+          <label for="email">メールアドレス <span class="req">*</span></label>
+          <input type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+          <span data-fs-error="email" class="err"></span>
+        </div>
+        <div class="field">
+          <label for="message">メッセージ <span class="req">*</span></label>
+          <textarea id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" required></textarea>
+          <span data-fs-error="message" class="err"></span>
+        </div>
+        <button class="send" type="submit" data-fs-submit-btn>送信する</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載、二次利用を禁止します。</p>
+  <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+</footer>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
